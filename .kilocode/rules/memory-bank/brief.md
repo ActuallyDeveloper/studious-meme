@@ -1,48 +1,87 @@
-# Project Brief: Next.js Starter Template
+# Project Brief: Exotic Social Media Platform
 
 ## Purpose
 
-This is a minimal Next.js starter template designed for AI-assisted development. It provides a clean foundation that can be extended to build any type of web application through interaction with an AI assistant.
+Exotic is a next-generation social media platform that combines features from Instagram, Twitter/X, TikTok, Snapchat, Discord, Telegram, Twitch, Kick, Rumble, AskFM, CuriousCat, and Tellonym into one unified, AI-powered social network application.
 
 ## Target Users
 
-- Developers wanting a clean Next.js starting point
-- Users building applications through AI-assisted coding
-- Teams needing a standardized, modern Next.js setup
+- Social media users seeking a unified platform
+- Content creators needing streaming + short-form video + photo sharing
+- Communities wanting real-time chat + Q&A features
+- Users wanting AI-powered social features
 
-## Core Use Case
+## Core Features
 
-Users describe what they want to build to an AI assistant, which then expands this template by:
+### Social Media (Instagram/Twitter/Snapchat style)
+- Posts with text, images, videos (grid display)
+- Stories (24-hour disappearing content)
+- Reels (short-form vertical video feed)
+- Likes, comments, bookmarks, reposts, shares
+- Follow/unfollow system with follower counts
+- Hashtag trending and discovery
+- Explore/search with filters
 
-1. Adding components and pages as needed
-2. Installing additional dependencies
-3. Setting up databases, authentication, etc. using recipes
-4. Customizing styling and branding
+### Messaging (Telegram/Discord style)
+- Direct messages with real-time delivery
+- Group chats
+- Typing indicators and read receipts
+- Message replies
+- Media sharing
 
-## Key Requirements
+### Live Streaming (Twitch/Kick/Rumble style)
+- Live stream creation and viewing
+- Real-time viewer count
+- Live chat during streams
+- Stream categories
 
-### Must Have
+### Q&A (AskFM/CuriousCat/Tellonym style)
+- Anonymous question asking
+- Answer and publish Q&A
+- Like questions
+- Share Q&A links
 
-- Modern Next.js 16 setup with App Router
-- TypeScript for type safety
-- Tailwind CSS 4 for styling
-- ESLint for code quality
-- Clean, minimal starting structure
-- Bun as package manager
+### AI-Powered Features (OpenRouter)
+- AI chat assistant with multiple model support
+- Streaming AI responses
+- Conversation history
 
-### Nice to Have
+### Core Infrastructure
+- Light/dark theme (white #ffffff / black #000000)
+- Real-time subscriptions (Supabase Realtime)
+- SPA architecture (no page navigation, view switching)
+- Responsive design (desktop, tablet, mobile)
+- Custom animated SVG logo and icons
 
-- Recipe system for common additions (database, auth)
-- Memory bank for AI context persistence
-- Clear development guidelines
+## Technology Stack
 
-## Success Metrics
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | React framework with App Router |
+| React 19 | UI library |
+| TypeScript | Type safety |
+| Tailwind CSS 4 | Styling |
+| Framer Motion | Animations and transitions |
+| Supabase | Backend (Auth, Database, Storage, Realtime) |
+| Zustand | Client state management |
+| OpenRouter | AI model access |
 
-- Clean, zero-error TypeScript setup
-- Passing lint and type checks
+## Design System
+
+- **Light Mode Background**: #ffffff
+- **Dark Mode Background**: #000000
+- **Button Background (Dark)**: #ffffff
+- **Button Background (Light)**: #000000
+- **Button Text (Light)**: #ffffff
+- **Button Text (Dark)**: #000000
+- **No borders, no outlines, no emojis, no gradients**
+- Custom animated SVG logo (hexagonal design)
+- Custom SVG icons throughout
 
 ## Constraints
 
-- Minimal dependencies by default
-- Framework: Next.js 16 + React 19 + Tailwind CSS 4
 - Package manager: Bun
+- Framework: Next.js 16 + React 19 + Tailwind CSS 4
+- Backend: Supabase
+- All features must be real-time without page refresh
+- SPA architecture - single route, view switching

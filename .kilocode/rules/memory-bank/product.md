@@ -1,44 +1,49 @@
-# Product Context: Next.js Starter Template
+# Product Context: Exotic Social Media Platform
 
-## Why This Template Exists
+## Why Exotic Exists
 
-Starting a new Next.js project involves boilerplate setup, configuration decisions, and establishing patterns. This template provides a clean, opinionated starting point that eliminates setup friction and establishes best practices from the start. It's optimized for AI-assisted development, where an AI can quickly extend the template based on user requirements.
+Social media fragmentation forces users to maintain accounts across dozens of platforms. Exotic unifies the best features from all major social platforms into one cohesive, AI-powered social network.
 
 ## Problems It Solves
 
-1. **Setup Time**: Eliminates boilerplate configuration (TypeScript, Tailwind, ESLint)
-2. **Decision Fatigue**: Pre-made choices for tooling and patterns
-3. **AI Context**: Memory bank provides persistent context for AI assistants
-4. **Extensibility**: Recipe system for adding common features
-5. **Consistency**: Standardized project structure and conventions
+1. **Platform Fragmentation**: One app replaces Instagram + Twitter + TikTok + Snapchat + Discord + Twitch + AskFM
+2. **Feature Gaps**: Users no longer need to switch apps for different social interactions
+3. **AI Integration**: Built-in AI assistant powered by OpenRouter with multiple model choices
+4. **Real-time Everything**: Messages, notifications, likes, comments update instantly without refresh
+5. **Unified Identity**: One profile, one feed, one social graph
 
-## How It Should Work (User Flow)
+## User Flows
 
-1. User starts with this template
-2. User describes what they want to build to AI assistant
-3. AI adds pages, components, and features as needed
-4. AI uses recipes for common additions (database, auth)
-5. User previews changes via hot reload
-6. Iterate until satisfied
-7. Deploy
+### Authentication Flow
+1. User opens Exotic -> sees AuthView (login/register)
+2. Registers with email, username, display name, password
+3. Profile created in Supabase -> redirected to feed
 
-## Key User Experience Goals
+### Content Creation Flow
+1. User taps "New Post" button (sidebar/mobile FAB)
+2. CreatePostModal opens with text input + media upload
+3. Selects visibility (public/followers/private)
+4. Posts -> appears in feed via real-time subscription
 
-- **Zero to Feature Fast**: Get building immediately, no setup required
-- **AI-Friendly**: Memory bank and recipes make AI assistance effective
-- **Flexible Foundation**: Can become any type of application
-- **Best Practices Built-In**: TypeScript strict mode, ESLint, clean structure
+### Stories Flow
+1. User creates story (image/video with optional text)
+2. Story appears in StoriesBar for 24 hours
+3. Viewers see progress bar, can tap to navigate
 
-## What This Template Provides
+### Messaging Flow
+1. User opens Messages view
+2. Selects chat from list or creates new chat
+3. Messages sent/received in real-time via Supabase channels
 
-1. **Clean App Structure**: Single page ready for expansion
-2. **Type Safety**: Full TypeScript setup with strict mode
-3. **Modern Styling**: Tailwind CSS 4 ready to use
-4. **Code Quality**: ESLint configured
-5. **Extensibility**: Recipe system for common features
+### Q&A Flow
+1. User shares their Q&A link
+2. Others submit questions (optionally anonymous)
+3. User answers, answers published publicly
 
-## Integration Points
+## UX Goals
 
-- **Database**: Use add-database recipe for Drizzle + SQLite
-- **Styling**: Tailwind CSS pre-configured
-- **AI Assistance**: Memory bank for context persistence
+- **Zero Refresh**: All data updates in real-time
+- **Instant Navigation**: SPA view switching, no page loads
+- **Responsive**: Works on desktop, tablet, and mobile
+- **Dark/Light Mode**: Clean monochrome design
+- **Animated**: Smooth Framer Motion transitions throughout

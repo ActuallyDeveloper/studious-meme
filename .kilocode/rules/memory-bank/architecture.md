@@ -1,120 +1,69 @@
-# System Patterns: Next.js Starter Template
+# System Patterns: Exotic Social Media Platform
 
 ## Architecture Overview
 
-```
-src/
-├── app/                    # Next.js App Router
-│   ├── layout.tsx          # Root layout + metadata
-│   ├── page.tsx            # Home page
-│   ├── globals.css         # Tailwind imports + global styles
-│   └── favicon.ico         # Site icon
-└── (expand as needed)
-    ├── components/         # React components (add when needed)
-    ├── lib/                # Utilities and helpers (add when needed)
-    └── db/                 # Database files (add via recipe)
-```
-
-## Key Design Patterns
-
-### 1. App Router Pattern
-
-Uses Next.js App Router with file-based routing:
-```
-src/app/
-├── page.tsx           # Route: /
-├── about/page.tsx     # Route: /about
-├── blog/
-│   ├── page.tsx       # Route: /blog
-│   └── [slug]/page.tsx # Route: /blog/:slug
-└── api/
-    └── route.ts       # API Route: /api
-```
-
-### 2. Component Organization Pattern (When Expanding)
+### SPA (Single Page Application)
+All navigation is handled via view switching within a single route (`/`). The `useAppStore.activeView` determines which component renders. No `next/router` navigation is used.
 
 ```
-src/components/
-├── ui/                # Reusable UI components (Button, Card, etc.)
-├── layout/            # Layout components (Header, Footer)
-├── sections/          # Page sections (Hero, Features, etc.)
-└── forms/             # Form components
+page.tsx (root)
+├── Auth check (useAuth)
+├── If not authenticated -> AuthView
+└── If authenticated -> AppShell
+    ├── Sidebar (desktop) / BottomNav (mobile)
+    └── View switcher (AnimatePresence)
+        ├── FeedView | ExploreView | StoriesView
+        ├── ReelsView | MessagesView | StreamingView
+        ├── QAView | AIView | NotificationsView
+        ├── ProfileView | SettingsView | SearchView
 ```
 
-### 3. Server Components by Default
+### State Management
+- **Zustand (appStore)**: Global client state (theme, active view, posts, chats, etc.)
+- **AuthContext**: Supabase auth state (user, session, profile)
+- **ThemeContext**: Theme toggle (wraps useAppStore)
 
-All components are Server Components unless marked with `"use client"`:
-```tsx
-// Server Component (default) - can fetch data, access DB
-export default function Page() {
-  return <div>Server rendered</div>;
-}
+### Data Flow
+1. Components fetch data from Supabase on mount
+2. Real-time subscriptions update Zustand store
+3. UI re-renders from store state (no page refresh)
 
-// Client Component - for interactivity
-"use client";
-export default function Counter() {
-  const [count, setCount] = useState(0);
-  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
-}
+### Real-time Architecture
+Supabase channels provide real-time updates for:
+- `messages` -> new messages in chat
+- `notifications` -> new notifications
+- `posts` -> new posts in feed
+- `streams` -> stream status changes
+- `stream_chat` -> live chat messages
+- `likes` -> like count updates
+
+## Component Structure
+
 ```
-
-### 4. Layout Pattern
-
-Layouts wrap pages and can be nested:
-```tsx
-// src/app/layout.tsx - Root layout
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-}
-
-// src/app/dashboard/layout.tsx - Nested layout
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex">
-      <Sidebar />
-      <main>{children}</main>
-    </div>
-  );
-}
+components/
+├── ui/Elements.tsx    - Base UI primitives (Button, Input, Avatar, Modal, etc.)
+├── ui/Icons.tsx       - 40+ custom SVG icons
+├── ui/ExoticLogo.tsx  - Animated brand logo
+├── layout/            - AppShell, TopBar, CreatePostModal
+├── feed/              - FeedView, PostCard, PostDetail, CommentItem
+├── stories/           - StoriesBar, StoryViewer, CreateStory
+├── explore/           - ExploreView, ReelsView
+├── messages/          - MessagesView, ChatView, NewChatModal
+├── streaming/         - StreamingView, StreamPlayer
+├── qa/                - QAView
+├── ai/                - AIView
+├── notifications/     - NotificationsView
+├── profile/           - ProfileView
+├── settings/          - SettingsView
+├── search/            - SearchView
+└── auth/              - AuthView, LoginForm, RegisterForm
 ```
 
 ## Styling Conventions
 
-### Tailwind CSS Usage
-- Utility classes directly on elements
-- Component composition for repeated patterns
-- Responsive: `sm:`, `md:`, `lg:`, `xl:`
-
-### Common Patterns
-```tsx
-// Container
-<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-// Responsive grid
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-// Flexbox centering
-<div className="flex items-center justify-center">
-```
-
-## File Naming Conventions
-
-- Components: PascalCase (`Button.tsx`, `Header.tsx`)
-- Utilities: camelCase (`utils.ts`, `helpers.ts`)
-- Pages/Routes: lowercase (`page.tsx`, `layout.tsx`)
-- Directories: kebab-case (`api-routes/`) or lowercase (`components/`)
-
-## State Management
-
-For simple needs:
-- `useState` for local component state
-- `useContext` for shared state
-- Server Components for data fetching
-
-For complex needs (add when necessary):
-- Zustand for client state
-- React Query for server state
+- Tailwind CSS 4 utility classes
+- `dark:` prefix for dark mode variants
+- No borders, no outlines, no gradients
+- Monochrome palette (black/white/gray)
+- Framer Motion for all animations
+- Responsive: `md:` for desktop, default for mobile
